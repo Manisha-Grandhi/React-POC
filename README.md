@@ -1,75 +1,36 @@
-# React + TypeScript + Vite
+# React learning tasks
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small task tracker for practicing React with TypeScript. Add or edit a task,
+mark it complete, or delete it. Tasks are kept in React state and are lost when
+you refresh the page.
 
-Currently, two official plugins are available:
+## Run the app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local URL printed by Vite. You can also run `npm run build` to check
+the TypeScript code and build the app, or `npm run lint` to check the code.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Where to find the concepts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Components:** `App` displays the page; `TaskItem` displays one task.
+- **Props:** `App` passes a task and event handlers to each `TaskItem`.
+- **State and hooks:** `useState` keeps the form text, validation message,
+  and task list up to date. `useRef` creates IDs without causing renders.
+- **Events and forms:** `onSubmit` handles the form, while `onChange` and
+  `onClick` respond to input and button actions.
+- **Validation:** the add and edit forms trim whitespace and require at least
+  three characters; the inputs limit titles to 80 characters.
+- **Conditional rendering:** the page displays either tasks or an empty message,
+  and shows validation feedback when needed.
+- **Effects:** `useEffect` updates the browser tab title when the number of
+  remaining tasks changes.
+- **Custom hooks:** `useTasks` in `src/useTasks.ts` groups task state and
+  operations so the component can use them.
 
-```
+Try adding a task, submitting an empty form, editing a task, and checking it
+off. Then follow each action from the event handler to the state update and see
+how React renders the result.
